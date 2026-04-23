@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Pedidos - FarmaControl</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-portal empresa">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                    <i class="bi bi-capsule me-2"></i>
+                    <span class="fw-bold">FarmaControl</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="bi bi-house me-1"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="gerenciar.html">
+                                <i class="bi bi-list-check me-1"></i>Gerenciar Pedidos
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center text-white">
+                        <i class="bi bi-building me-2"></i>
+                        <span>FarmaControl Ltda</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Conteúdo -->
+        <main class="page-content">
+            <div class="container">
+                <!-- Alertas -->
+                <div id="alertContainer"></div>
+
+                <!-- Breadcrumb -->
+                <nav class="breadcrumb-custom">
+                    <a href="index.html"><i class="bi bi-house me-1"></i>Dashboard</a>
+                    <span class="mx-2">/</span>
+                    <span class="text-muted">Gerenciar Pedidos</span>
+                </nav>
+
+                <!-- Título -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="mb-1">Gerenciar Pedidos</h2>
+                        <p class="text-muted mb-0">Visualize e atualize o status de todos os pedidos</p>
+                    </div>
+                    <button class="btn btn-outline-danger btn-sm" onclick="resetarDados()">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>Resetar Dados
+                    </button>
+                </div>
+
+                <!-- Filtros -->
+                <div class="card card-dashboard mb-4">
+                    <div class="card-body">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-4">
+                                <label class="form-label">Buscar por paciente</label>
+                                <input type="text" class="form-control" id="filtroNome" 
+                                       placeholder="Nome do paciente" onkeyup="filtrarPedidos()">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" id="filtroStatus" onchange="filtrarPedidos()">
+                                    <option value="">Todos com entrega</option>
+                                    <option value="SOLICITADA">Aguardando Aprovação</option>
+                                    <option value="APROVADA">Aprovados</option>
+                                    <option value="TRANSPORTE">Em Transporte</option>
+                                    <option value="ENTREGUE">Entregues</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Data de Entrega</label>
+                                <input type="date" class="form-control" id="filtroData" onchange="filtrarPedidos()">
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-outline-secondary w-100" onclick="limparFiltros()">
+                                    <i class="bi bi-x-circle me-1"></i>Limpar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de pedidos -->
+                <div id="listaPedidos">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <div id="emptyState" class="empty-state d-none">
+                    <i class="bi bi-inbox"></i>
+                    <p>Nenhum pedido encontrado</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white py-3 mt-auto">
+            <div class="container text-center">
+                <small>&copy; 2026 FarmaControl - Portal da Empresa</small>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        let todosPedidos = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarPedidos();
+        });
+
+        function carregarPedidos() {
+            // Pegar apenas receitas que têm entrega solicitada
+            todosPedidos = FarmaControl.getReceitas().filter(r => r.entrega !== null);
+            exibirPedidos(todosPedidos);
+        }
+
+        function exibirPedidos(pedidos) {
+            const container = document.getElementById('listaPedidos');
+            const emptyState = document.getElementById('emptyState');
+
+            if (pedidos.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('d-none');
+                return;
+            }
+
+            emptyState.classList.add('d-none');
+
+            // Ordenar: pendentes primeiro, depois por data
+            pedidos.sort((a, b) => {
+                const ordem = ['SOLICITADA', 'APROVADA', 'TRANSPORTE', 'ENTREGUE'];
+                return ordem.indexOf(a.status) - ordem.indexOf(b.status);
+            });
+
+            container.innerHTML = pedidos.map(pedido => `
+                <div class="card card-dashboard mb-3 fade-in">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-2">
+                                <span class="badge badge-status ${FarmaControl.getStatusBadgeClass(pedido.status)} mb-2">
+                                    ${FarmaControl.getStatusLabel(pedido.status)}
+                                </span>
+                                <p class="mb-0"><strong>#${String(pedido.id).padStart(3, '0')}</strong></p>
+                            </div>
+                            <div class="col-md-3">
+                                <p class="mb-1"><strong>${pedido.paciente}</strong></p>
+                                <small class="text-muted">${pedido.cpf}</small>
+                            </div>
+                            <div class="col-md-2">
+                                <p class="mb-1">${pedido.medicamento}</p>
+                                <small class="text-muted">${pedido.dosagem} - ${pedido.quantidade}</small>
+                            </div>
+                            <div class="col-md-3">
+                                <p class="mb-1">${pedido.entrega.endereco}</p>
+                                <small class="text-muted">
+                                    ${FarmaControl.formatarData(pedido.entrega.data)} - ${pedido.entrega.turno}
+                                </small>
+                            </div>
+                            <div class="col-md-2 text-end">
+                                ${getAcoesPedido(pedido)}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getAcoesPedido(pedido) {
+            switch (pedido.status) {
+                case 'SOLICITADA':
+                    return `
+                        <button class="btn btn-success btn-sm" onclick="atualizarStatus(${pedido.id}, 'APROVADA')">
+                            <i class="bi bi-check me-1"></i>Aprovar
+                        </button>
+                    `;
+                case 'APROVADA':
+                    return `
+                        <button class="btn btn-info btn-sm text-white" onclick="atualizarStatus(${pedido.id}, 'TRANSPORTE')">
+                            <i class="bi bi-truck me-1"></i>Enviar
+                        </button>
+                    `;
+                case 'TRANSPORTE':
+                    return `
+                        <button class="btn btn-success btn-sm" onclick="atualizarStatus(${pedido.id}, 'ENTREGUE')">
+                            <i class="bi bi-box-seam me-1"></i>Confirmar Entrega
+                        </button>
+                    `;
+                case 'ENTREGUE':
+                    return `
+                        <span class="text-success">
+                            <i class="bi bi-check-circle-fill"></i> Finalizado
+                        </span>
+                    `;
+                default:
+                    return '';
+            }
+        }
+
+        function atualizarStatus(id, novoStatus) {
+            const labels = {
+                'APROVADA': 'aprovar este pedido',
+                'TRANSPORTE': 'marcar como "Em Transporte"',
+                'ENTREGUE': 'confirmar a entrega'
+            };
+
+            if (confirm(`Deseja ${labels[novoStatus]}?`)) {
+                FarmaControl.atualizarStatus(id, novoStatus);
+                alert('✅ Status atualizado com sucesso!');
+                carregarPedidos();
+            }
+        }
+
+        function filtrarPedidos() {
+            const nome = document.getElementById('filtroNome').value.toLowerCase();
+            const status = document.getElementById('filtroStatus').value;
+            const data = document.getElementById('filtroData').value;
+
+            let filtrados = todosPedidos;
+
+            if (nome) {
+                filtrados = filtrados.filter(p => p.paciente.toLowerCase().includes(nome));
+            }
+            if (status) {
+                filtrados = filtrados.filter(p => p.status === status);
+            }
+            if (data) {
+                filtrados = filtrados.filter(p => p.entrega.data === data);
+            }
+
+            exibirPedidos(filtrados);
+        }
+
+        function limparFiltros() {
+            document.getElementById('filtroNome').value = '';
+            document.getElementById('filtroStatus').value = '';
+            document.getElementById('filtroData').value = '';
+            exibirPedidos(todosPedidos);
+        }
+
+        function resetarDados() {
+            if (confirm('⚠️ Isso vai resetar todos os dados para o estado inicial. Deseja continuar?')) {
+                FarmaControl.resetarDados();
+            }
+        }
+    </script>
+</body>
+</html>

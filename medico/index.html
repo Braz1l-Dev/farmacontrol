@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Médico - FarmaControl</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-portal medico">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                    <i class="bi bi-capsule me-2"></i>
+                    <span class="fw-bold">FarmaControl</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">
+                                <i class="bi bi-house me-1"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="nova-receita.html">
+                                <i class="bi bi-plus-circle me-1"></i>Nova Receita
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="historico.html">
+                                <i class="bi bi-clock-history me-1"></i>Histórico
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center text-white">
+                        <i class="bi bi-person-circle me-2"></i>
+                        <span>Dr. Carlos Silva</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Conteúdo -->
+        <main class="page-content">
+            <div class="container">
+                <!-- Alertas -->
+                <div id="alertContainer"></div>
+
+                <!-- Título -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="mb-1">Dashboard</h2>
+                        <p class="text-muted mb-0">Bem-vindo ao portal do médico</p>
+                    </div>
+                    <a href="nova-receita.html" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-2"></i>Nova Receita
+                    </a>
+                </div>
+
+                <!-- Cards de estatísticas -->
+                <div class="row g-4 mb-5">
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card primary">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <p class="mb-1 opacity-75">Total de Receitas</p>
+                                    <p class="stat-number mb-0" id="statTotal">0</p>
+                                </div>
+                                <i class="bi bi-file-medical fs-3 opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card warning">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <p class="mb-1 opacity-75">Aguardando</p>
+                                    <p class="stat-number mb-0" id="statAguardando">0</p>
+                                </div>
+                                <i class="bi bi-hourglass-split fs-3 opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card info">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <p class="mb-1 opacity-75">Em Transporte</p>
+                                    <p class="stat-number mb-0" id="statTransporte">0</p>
+                                </div>
+                                <i class="bi bi-truck fs-3 opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card success">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <p class="mb-1 opacity-75">Entregues</p>
+                                    <p class="stat-number mb-0" id="statEntregues">0</p>
+                                </div>
+                                <i class="bi bi-check-circle fs-3 opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Receitas recentes -->
+                <div class="card card-dashboard">
+                    <div class="card-header bg-white py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="bi bi-file-medical me-2 text-primary"></i>
+                                Receitas Recentes
+                            </h5>
+                            <a href="historico.html" class="btn btn-sm btn-outline-primary">
+                                Ver todas
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-custom mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Paciente</th>
+                                        <th>Medicamento</th>
+                                        <th>Data</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabelaReceitas">
+                                    <!-- Preenchido via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="emptyState" class="empty-state d-none">
+                            <i class="bi bi-file-earmark-medical"></i>
+                            <p>Nenhuma receita emitida ainda</p>
+                            <a href="nova-receita.html" class="btn btn-primary">
+                                <i class="bi bi-plus-circle me-2"></i>Criar Primeira Receita
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white py-3 mt-auto">
+            <div class="container text-center">
+                <small>&copy; 2026 FarmaControl - Portal do Médico</small>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarDashboard();
+        });
+
+        function carregarDashboard() {
+            // Carregar estatísticas
+            const stats = FarmaControl.getEstatisticas();
+            document.getElementById('statTotal').textContent = stats.total;
+            document.getElementById('statAguardando').textContent = stats.aguardando;
+            document.getElementById('statTransporte').textContent = stats.transporte;
+            document.getElementById('statEntregues').textContent = stats.entregues;
+
+            // Carregar receitas recentes
+            const receitas = FarmaControl.getReceitas();
+            const tabela = document.getElementById('tabelaReceitas');
+            const emptyState = document.getElementById('emptyState');
+
+            if (receitas.length === 0) {
+                tabela.parentElement.parentElement.classList.add('d-none');
+                emptyState.classList.remove('d-none');
+                return;
+            }
+
+            // Ordenar por data mais recente e pegar as 5 últimas
+            const receitasRecentes = [...receitas]
+                .sort((a, b) => new Date(b.dataEmissao) - new Date(a.dataEmissao))
+                .slice(0, 5);
+
+            tabela.innerHTML = receitasRecentes.map(receita => `
+                <tr class="fade-in">
+                    <td><strong>#${String(receita.id).padStart(3, '0')}</strong></td>
+                    <td>${receita.paciente}</td>
+                    <td>${receita.medicamento} ${receita.dosagem}</td>
+                    <td>${FarmaControl.formatarData(receita.dataEmissao)}</td>
+                    <td>
+                        <span class="badge badge-status ${FarmaControl.getStatusBadgeClass(receita.status)}">
+                            ${FarmaControl.getStatusLabel(receita.status)}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

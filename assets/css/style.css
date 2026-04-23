@@ -1,0 +1,397 @@
+/* ========================================
+   FarmaControl - Estilos Globais
+   ======================================== */
+
+/* Variáveis de cores */
+:root {
+    --primary-color: #2563EB;
+    --secondary-color: #10B981;
+    --info-color: #0891B2;
+    --background-color: #F8FAFC;
+    --text-color: #1E293B;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --success-color: #22C55E;
+    --warning-color: #F59E0B;
+    --danger-color: #EF4444;
+}
+
+/* Reset e base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Cards dos portais */
+.card-portal {
+    transition: all 0.3s ease;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.card-portal:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Círculo do ícone */
+.icon-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Navegação interna */
+.navbar-portal {
+    background: linear-gradient(135deg, var(--primary-color), #1D4ED8);
+}
+
+.navbar-portal.medico {
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+}
+
+.navbar-portal.paciente {
+    background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.navbar-portal.empresa {
+    background: linear-gradient(135deg, #0891B2, #0E7490);
+}
+
+/* Cards internos */
+.card-dashboard {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+.card-dashboard:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Stat cards */
+.stat-card {
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: white;
+}
+
+.stat-card.primary {
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+}
+
+.stat-card.success {
+    background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.stat-card.warning {
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+}
+
+.stat-card.info {
+    background: linear-gradient(135deg, #0891B2, #0E7490);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Tabelas */
+.table-custom {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-custom thead {
+    background-color: #F1F5F9;
+}
+
+.table-custom th {
+    font-weight: 600;
+    color: var(--text-color);
+    padding: 1rem;
+    border: none;
+}
+
+.table-custom td {
+    padding: 1rem;
+    vertical-align: middle;
+    border-color: var(--border-color);
+}
+
+/* Badges de status */
+.badge-status {
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.badge-emitida {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.badge-aguardando {
+    background-color: #FEF3C7;
+    color: #D97706;
+}
+
+.badge-solicitada {
+    background-color: #E0E7FF;
+    color: #4338CA;
+}
+
+.badge-aprovada {
+    background-color: #D1FAE5;
+    color: #059669;
+}
+
+.badge-transporte {
+    background-color: #CFFAFE;
+    color: #0E7490;
+}
+
+.badge-entregue {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+/* Formulários */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+
+/* Botões customizados */
+.btn {
+    border-radius: 8px;
+    padding: 0.6rem 1.25rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #1D4ED8;
+    border-color: #1D4ED8;
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-success:hover {
+    background-color: #059669;
+    border-color: #059669;
+    transform: translateY(-1px);
+}
+
+/* Container de página */
+.page-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-content {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+/* Breadcrumb customizado */
+.breadcrumb-custom {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.breadcrumb-custom a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.breadcrumb-custom a:hover {
+    text-decoration: underline;
+}
+
+/* Cards de receita */
+.receita-card {
+    border-left: 4px solid var(--primary-color);
+    border-radius: 8px;
+    background: white;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.receita-card.aguardando {
+    border-left-color: var(--warning-color);
+}
+
+.receita-card.solicitada {
+    border-left-color: #4338CA;
+}
+
+.receita-card.aprovada {
+    border-left-color: var(--success-color);
+}
+
+.receita-card.transporte {
+    border-left-color: var(--info-color);
+}
+
+.receita-card.entregue {
+    border-left-color: #166534;
+}
+
+/* Timeline de status */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border-color);
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--border-color);
+}
+
+.timeline-item.active::before {
+    background: var(--primary-color);
+}
+
+.timeline-item.completed::before {
+    background: var(--success-color);
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .icon-circle {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .card-body {
+        padding: 1.5rem !important;
+    }
+    
+    .table-responsive {
+        font-size: 0.9rem;
+    }
+}
+
+/* Modal customizado */
+.modal-content {
+    border-radius: 16px;
+    border: none;
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.25rem 1.5rem;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+}
+
+/* Alertas customizados */
+.alert-custom {
+    border: none;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+}
+
+/* Print styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}

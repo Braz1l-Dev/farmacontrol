@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Paciente - FarmaControl</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-portal paciente">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                    <i class="bi bi-capsule me-2"></i>
+                    <span class="fw-bold">FarmaControl</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">
+                                <i class="bi bi-file-medical me-1"></i>Minhas Receitas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="pedidos.html">
+                                <i class="bi bi-truck me-1"></i>Meus Pedidos
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center text-white">
+                        <i class="bi bi-person-circle me-2"></i>
+                        <span>João Santos</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Conteúdo -->
+        <main class="page-content">
+            <div class="container">
+                <!-- Alertas -->
+                <div id="alertContainer"></div>
+
+                <!-- Título -->
+                <div class="mb-4">
+                    <h2 class="mb-1">Minhas Receitas</h2>
+                    <p class="text-muted mb-0">Visualize e solicite a entrega dos seus medicamentos</p>
+                </div>
+
+                <!-- Info do Paciente -->
+                <div class="alert alert-info alert-custom d-flex align-items-center mb-4">
+                    <i class="bi bi-info-circle me-3 fs-4"></i>
+                    <div>
+                        <strong>Paciente:</strong> João Santos | 
+                        <strong>CPF:</strong> 123.456.789-00
+                    </div>
+                </div>
+
+                <!-- Lista de receitas -->
+                <div id="listaReceitas">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <div id="emptyState" class="empty-state d-none">
+                    <i class="bi bi-file-earmark-medical"></i>
+                    <p>Você não possui receitas no momento</p>
+                    <small class="text-muted">Quando um médico emitir uma receita para você, ela aparecerá aqui.</small>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white py-3 mt-auto">
+            <div class="container text-center">
+                <small>&copy; 2026 FarmaControl - Portal do Paciente</small>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal de Solicitar Entrega -->
+    <div class="modal fade" id="modalEntrega" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-truck me-2 text-success"></i>Solicitar Entrega
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form onsubmit="confirmarEntrega(event)">
+                    <div class="modal-body">
+                        <input type="hidden" id="receitaId">
+                        
+                        <!-- Resumo da receita -->
+                        <div class="bg-light rounded p-3 mb-4">
+                            <h6 class="text-primary mb-2">Resumo da Receita</h6>
+                            <p class="mb-1"><strong>Medicamento:</strong> <span id="modalMedicamento"></span></p>
+                            <p class="mb-0"><strong>Instruções:</strong> <span id="modalInstrucoes"></span></p>
+                        </div>
+
+                        <!-- Dados de entrega -->
+                        <h6 class="text-primary mb-3">Dados de Entrega</h6>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Endereço Completo *</label>
+                                <input type="text" class="form-control" id="endereco" required
+                                       placeholder="Rua, número, complemento">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Bairro *</label>
+                                <input type="text" class="form-control" id="bairro" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Cidade - UF *</label>
+                                <input type="text" class="form-control" id="cidade" required
+                                       value="Fortaleza - CE">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Data Desejada *</label>
+                                <input type="date" class="form-control" id="dataEntrega" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Turno *</label>
+                                <select class="form-select" id="turno" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Manhã">Manhã (8h - 12h)</option>
+                                    <option value="Tarde">Tarde (13h - 18h)</option>
+                                    <option value="Noite">Noite (19h - 21h)</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Observações</label>
+                                <textarea class="form-control" id="observacoes" rows="2"
+                                          placeholder="Ex: Portaria 24h, interfone 101"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle me-2"></i>Confirmar Solicitação
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        const CPF_PACIENTE = "123.456.789-00";
+        let modalEntrega;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            modalEntrega = new bootstrap.Modal(document.getElementById('modalEntrega'));
+            
+            // Definir data mínima para entrega (amanhã)
+            const amanha = new Date();
+            amanha.setDate(amanha.getDate() + 1);
+            document.getElementById('dataEntrega').min = amanha.toISOString().split('T')[0];
+            document.getElementById('dataEntrega').value = amanha.toISOString().split('T')[0];
+
+            carregarReceitas();
+        });
+
+        function carregarReceitas() {
+            const receitas = FarmaControl.getReceitasPorPaciente(CPF_PACIENTE);
+            const container = document.getElementById('listaReceitas');
+            const emptyState = document.getElementById('emptyState');
+
+            if (receitas.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('d-none');
+                return;
+            }
+
+            emptyState.classList.add('d-none');
+
+            container.innerHTML = receitas.map(receita => `
+                <div class="receita-card ${receita.status.toLowerCase()} fade-in">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="badge badge-status ${FarmaControl.getStatusBadgeClass(receita.status)} me-2">
+                                    ${FarmaControl.getStatusLabel(receita.status)}
+                                </span>
+                                <small class="text-muted">Receita #${String(receita.id).padStart(3, '0')}</small>
+                            </div>
+                            <h5 class="mb-2">${receita.medicamento} ${receita.dosagem}</h5>
+                            <p class="text-muted mb-1">
+                                <i class="bi bi-capsule me-1"></i>${receita.quantidade}
+                            </p>
+                            <p class="text-muted mb-1">
+                                <i class="bi bi-clipboard-pulse me-1"></i>${receita.instrucoes}
+                            </p>
+                            <p class="text-muted mb-0">
+                                <i class="bi bi-person me-1"></i>${receita.medico} (CRM: ${receita.crm})
+                            </p>
+                            <p class="text-muted mb-0">
+                                <i class="bi bi-calendar me-1"></i>Emitida em ${FarmaControl.formatarData(receita.dataEmissao)} | 
+                                Válida até ${FarmaControl.formatarData(receita.validade)}
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                            ${receita.status === 'AGUARDANDO' ? `
+                                <button class="btn btn-success" onclick="abrirModalEntrega(${receita.id})">
+                                    <i class="bi bi-truck me-2"></i>Solicitar Entrega
+                                </button>
+                            ` : ''}
+                            ${receita.status === 'SOLICITADA' || receita.status === 'APROVADA' || receita.status === 'TRANSPORTE' ? `
+                                <a href="pedidos.html" class="btn btn-outline-primary">
+                                    <i class="bi bi-eye me-2"></i>Ver Pedido
+                                </a>
+                            ` : ''}
+                            ${receita.status === 'ENTREGUE' ? `
+                                <span class="text-success">
+                                    <i class="bi bi-check-circle-fill me-1"></i>Entregue
+                                </span>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function abrirModalEntrega(id) {
+            const receita = FarmaControl.getReceitaPorId(id);
+            if (!receita) return;
+
+            document.getElementById('receitaId').value = id;
+            document.getElementById('modalMedicamento').textContent = `${receita.medicamento} ${receita.dosagem} - ${receita.quantidade}`;
+            document.getElementById('modalInstrucoes').textContent = receita.instrucoes;
+
+            modalEntrega.show();
+        }
+
+        function confirmarEntrega(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('receitaId').value;
+            const dadosEntrega = {
+                endereco: document.getElementById('endereco').value + ', ' + document.getElementById('bairro').value,
+                cidade: document.getElementById('cidade').value,
+                data: document.getElementById('dataEntrega').value,
+                turno: document.getElementById('turno').value,
+                observacoes: document.getElementById('observacoes').value
+            };
+
+            FarmaControl.solicitarEntrega(id, dadosEntrega);
+            modalEntrega.hide();
+            
+            alert('✅ Entrega solicitada com sucesso! Aguarde a aprovação da empresa.');
+            carregarReceitas();
+        }
+    </script>
+</body>
+</html>

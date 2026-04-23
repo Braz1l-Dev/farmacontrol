@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Receita - FarmaControl</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-portal medico">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                    <i class="bi bi-capsule me-2"></i>
+                    <span class="fw-bold">FarmaControl</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="bi bi-house me-1"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="nova-receita.html">
+                                <i class="bi bi-plus-circle me-1"></i>Nova Receita
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="historico.html">
+                                <i class="bi bi-clock-history me-1"></i>Histórico
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center text-white">
+                        <i class="bi bi-person-circle me-2"></i>
+                        <span>Dr. Carlos Silva</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Conteúdo -->
+        <main class="page-content">
+            <div class="container">
+                <!-- Alertas -->
+                <div id="alertContainer"></div>
+
+                <!-- Breadcrumb -->
+                <nav class="breadcrumb-custom">
+                    <a href="index.html"><i class="bi bi-house me-1"></i>Dashboard</a>
+                    <span class="mx-2">/</span>
+                    <span class="text-muted">Nova Receita</span>
+                </nav>
+
+                <!-- Título -->
+                <div class="mb-4">
+                    <h2 class="mb-1">Nova Receita</h2>
+                    <p class="text-muted mb-0">Preencha os dados para emitir uma nova receita</p>
+                </div>
+
+                <!-- Formulário -->
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card card-dashboard">
+                            <div class="card-body p-4">
+                                <form id="formReceita" onsubmit="salvarReceita(event)">
+                                    <!-- Dados do Paciente -->
+                                    <h6 class="text-primary mb-3">
+                                        <i class="bi bi-person me-2"></i>Dados do Paciente
+                                    </h6>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-8">
+                                            <label for="nomePaciente" class="form-label">Nome Completo *</label>
+                                            <input type="text" class="form-control" id="nomePaciente" required
+                                                   placeholder="Nome completo do paciente">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="cpfPaciente" class="form-label">CPF *</label>
+                                            <input type="text" class="form-control" id="cpfPaciente" required
+                                                   placeholder="000.000.000-00" maxlength="14"
+                                                   oninput="mascaraCPF(this)">
+                                        </div>
+                                    </div>
+
+                                    <hr class="my-4">
+
+                                    <!-- Dados do Medicamento -->
+                                    <h6 class="text-primary mb-3">
+                                        <i class="bi bi-capsule me-2"></i>Dados do Medicamento
+                                    </h6>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-6">
+                                            <label for="medicamento" class="form-label">Medicamento *</label>
+                                            <select class="form-select" id="medicamento" required>
+                                                <option value="">Selecione o medicamento</option>
+                                                <!-- Preenchido via JavaScript -->
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="dosagem" class="form-label">Dosagem *</label>
+                                            <input type="text" class="form-control" id="dosagem" required
+                                                   placeholder="Ex: 10mg">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="quantidade" class="form-label">Quantidade *</label>
+                                            <input type="text" class="form-control" id="quantidade" required
+                                                   placeholder="Ex: 30 comprimidos">
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="instrucoes" class="form-label">Instruções de Uso *</label>
+                                            <textarea class="form-control" id="instrucoes" rows="3" required
+                                                      placeholder="Ex: Tomar 1 comprimido à noite antes de dormir"></textarea>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="validade" class="form-label">Validade da Receita *</label>
+                                            <input type="date" class="form-control" id="validade" required>
+                                        </div>
+                                    </div>
+
+                                    <hr class="my-4">
+
+                                    <!-- Dados do Médico (fixo) -->
+                                    <h6 class="text-primary mb-3">
+                                        <i class="bi bi-heart-pulse me-2"></i>Dados do Médico
+                                    </h6>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Nome do Médico</label>
+                                            <input type="text" class="form-control" value="Dr. Carlos Silva" readonly>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label">CRM</label>
+                                            <input type="text" class="form-control" value="12345-SP" readonly>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label">Data de Emissão</label>
+                                            <input type="text" class="form-control" id="dataEmissao" readonly>
+                                        </div>
+                                    </div>
+
+                                    <!-- Botões -->
+                                    <div class="d-flex gap-3 justify-content-end">
+                                        <a href="index.html" class="btn btn-outline-secondary">
+                                            <i class="bi bi-x-circle me-2"></i>Cancelar
+                                        </a>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="bi bi-check-circle me-2"></i>Emitir Receita
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white py-3 mt-auto">
+            <div class="container text-center">
+                <small>&copy; 2026 FarmaControl - Portal do Médico</small>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Preencher data de emissão
+            const hoje = new Date().toLocaleDateString('pt-BR');
+            document.getElementById('dataEmissao').value = hoje;
+
+            // Preencher select de medicamentos
+            const medicamentos = FarmaControl.getMedicamentos();
+            const select = document.getElementById('medicamento');
+            medicamentos.forEach(med => {
+                const option = document.createElement('option');
+                option.value = med;
+                option.textContent = med;
+                select.appendChild(option);
+            });
+
+            // Definir validade mínima (hoje) e padrão (30 dias)
+            const inputValidade = document.getElementById('validade');
+            const hojeISO = new Date().toISOString().split('T')[0];
+            inputValidade.min = hojeISO;
+            
+            const trintaDias = new Date();
+            trintaDias.setDate(trintaDias.getDate() + 30);
+            inputValidade.value = trintaDias.toISOString().split('T')[0];
+        });
+
+        function mascaraCPF(input) {
+            let valor = input.value.replace(/\D/g, '');
+            valor = valor.replace(/(\d{3})(\d)/, '$1.$2');
+            valor = valor.replace(/(\d{3})(\d)/, '$1.$2');
+            valor = valor.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            input.value = valor;
+        }
+
+        function salvarReceita(event) {
+            event.preventDefault();
+
+            const receita = {
+                medico: "Dr. Carlos Silva",
+                crm: "12345-SP",
+                paciente: document.getElementById('nomePaciente').value,
+                cpf: document.getElementById('cpfPaciente').value,
+                medicamento: document.getElementById('medicamento').value,
+                dosagem: document.getElementById('dosagem').value,
+                quantidade: document.getElementById('quantidade').value,
+                instrucoes: document.getElementById('instrucoes').value,
+                validade: document.getElementById('validade').value
+            };
+
+            FarmaControl.adicionarReceita(receita);
+            
+            // Mostrar alerta e redirecionar
+            alert('✅ Receita emitida com sucesso!');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
